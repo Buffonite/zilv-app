@@ -1,0 +1,376 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap");
+@import "tailwindcss";
+
+/* ===== 自律！App - 金色战士主题 ===== */
+
+:root {
+  /* 金色主色 */
+  --gold-primary: #D4AF37;
+  --gold-dark: #B8860B;
+  --gold-light: #C9A961;
+  --gold-bright: #FFD700;
+  --gold-muted: #A0862A;
+
+  /* 深棕褐色背景 */
+  --bg-deep: #2A2318;
+  --bg-dark: #3D3426;
+  --bg-mid: #4A4234;
+  --bg-light: #5C4F3D;
+  --bg-card: #3D3426;
+
+  /* 文字颜色 */
+  --text-primary: #F5E6C8;
+  --text-secondary: #B8A88A;
+  --text-muted: #8A7D6B;
+
+  /* 渐变 */
+  --gradient-gold: linear-gradient(135deg, #D4AF37, #B8860B, #C9A961);
+  --gradient-bg: linear-gradient(135deg, #3D3426, #2A2318, #4A4234);
+}
+
+/* 全局基础样式 */
+body {
+  font-family: "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 渐变金色文字效果 */
+.gradient-text {
+  background: linear-gradient(135deg, #FFD700, #D4AF37, #B8860B);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 金色发光按钮 */
+.glow-button {
+  position: relative;
+  background: linear-gradient(135deg, #D4AF37, #B8860B);
+  color: #1a1510;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.glow-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.4),
+    0 0 60px rgba(184, 134, 11, 0.2);
+  background: linear-gradient(135deg, #FFD700, #D4AF37);
+}
+
+.glow-button:active {
+  transform: translateY(0);
+}
+
+.glow-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* 金色边框按钮 */
+.outline-button {
+  position: relative;
+  background: transparent;
+  color: var(--gold-primary);
+  border: 2px solid var(--gold-primary);
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.outline-button:hover {
+  background: rgba(212, 175, 55, 0.1);
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+  transform: translateY(-1px);
+}
+
+/* 卡片光泽效果 */
+.card-shine {
+  position: relative;
+  overflow: hidden;
+  background: rgba(61, 52, 38, 0.8);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+.card-shine::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(212, 175, 55, 0.05) 50%,
+    transparent 70%
+  );
+  animation: shine 4s infinite;
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-100%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(100%) rotate(45deg);
+  }
+}
+
+/* 浮动动画 */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* 脉冲金光环 */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+/* 背景粒子漂移 */
+@keyframes drift {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(100px, -50px) rotate(90deg);
+  }
+  50% {
+    transform: translate(50px, -100px) rotate(180deg);
+  }
+  75% {
+    transform: translate(-50px, -50px) rotate(270deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(360deg);
+  }
+}
+
+.animate-drift {
+  animation: drift 20s ease-in-out infinite;
+}
+
+/* 金色旋转加载器 */
+@keyframes spin-gold {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.gold-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(212, 175, 55, 0.2);
+  border-top-color: #D4AF37;
+  border-radius: 50%;
+  animation: spin-gold 0.8s linear infinite;
+}
+
+.gold-spinner-sm {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(212, 175, 55, 0.2);
+  border-top-color: #D4AF37;
+  border-radius: 50%;
+  animation: spin-gold 0.8s linear infinite;
+}
+
+/* 输入框样式 */
+.gold-input {
+  background: rgba(42, 35, 24, 0.8);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: var(--text-primary);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  outline: none;
+  width: 100%;
+}
+
+.gold-input:focus {
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+}
+
+.gold-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* 滚动条美化 - 金色主题 */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold-dark);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-primary);
+}
+
+/* 下拉菜单动画 */
+@keyframes dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-dropdown {
+  animation: dropdown-in 0.2s ease-out;
+}
+
+/* ===== Phase 3: 签到动画 ===== */
+
+/* 签到按钮 - 金色渐变 */
+.checkin-button {
+  background: linear-gradient(135deg, #D4AF37, #B8860B);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.checkin-button:hover {
+  background: linear-gradient(135deg, #FFD700, #D4AF37);
+  box-shadow: 0 0 40px rgba(212, 175, 55, 0.5),
+    0 0 80px rgba(184, 134, 11, 0.2);
+}
+
+.checkin-button:active {
+  transform: scale(1.05) !important;
+}
+
+/* 签到成功脉冲 */
+@keyframes checkin-pulse {
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.15);
+  }
+  50% {
+    transform: scale(0.95);
+  }
+  75% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.checkin-success-pulse {
+  animation: checkin-pulse 0.6s ease-in-out;
+}
+
+/* 签到脉冲光圈 */
+@keyframes checkin-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.8;
+    border-color: rgba(212, 175, 55, 0.6);
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+    border-color: rgba(212, 175, 55, 0);
+  }
+}
+
+.checkin-pulse-ring {
+  border: 3px solid rgba(212, 175, 55, 0.6);
+  animation: checkin-ring 1s ease-out forwards;
+}
+
+/* 火焰飞出粒子 */
+@keyframes flame-fly {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 0.8;
+    transform:
+      translate(
+        calc(cos(var(--angle)) * var(--distance)),
+        calc(sin(var(--angle)) * var(--distance) - 30px)
+      )
+      scale(1.2)
+      rotate(180deg);
+  }
+  100% {
+    opacity: 0;
+    transform:
+      translate(
+        calc(cos(var(--angle)) * var(--distance) * 1.5),
+        calc(sin(var(--angle)) * var(--distance) * 1.5 - 80px)
+      )
+      scale(0.3)
+      rotate(360deg);
+  }
+}
+
+.flame-particle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: 1.5rem;
+  pointer-events: none;
+  z-index: 20;
+  animation: flame-fly 1.2s ease-out forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+/* 数字翻转动画 */
+@keyframes number-flip {
+  0% {
+    transform: rotateX(90deg);
+    opacity: 0;
+  }
+  100% {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+.number-flip {
+  animation: number-flip 0.4s ease-out;
+}

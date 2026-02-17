@@ -1,0 +1,102 @@
+// 自律！App - 数据库模型定义
+// 使用 Prisma ORM 连接 PostgreSQL
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// 用户模型 - 存储用户基本信息
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  avatar    String?  // 用户头像 URL
+  provider  String   @default("email") // 登录方式：email, google, github
+  password  String?  // 邮箱登录的加密密码
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  accounts Account[]
+  sessions Session[]
+  checkIns CheckIn[]
+  friends  Friend[] @relation("UserFriends")  // 我添加的好友
+  friendOf Friend[] @relation("FriendOf")     // 把我添加为好友的人
+
+  @@map("users")
+}
+
+// NextAuth 需要的 Account 模型
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+// NextAuth 需要的 Session 模型
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+// 签到记录模型
+model CheckIn {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date      String   // YYYY-MM-DD 格式
+  createdAt DateTime @default(now())
+
+  @@unique([userId, date]) // 一天只能签到一次
+  @@index([userId])
+  @@index([date])
+  @@map("check_ins")
+}
+
+// 好友关系模型 — 双向好友
+model Friend {
+  id        String   @id @default(cuid())
+  userId    String   // 发起者
+  friendId  String   // 被添加的好友
+  user      User     @relation("UserFriends", fields: [userId], references: [id], onDelete: Cascade)
+  friend    User     @relation("FriendOf", fields: [friendId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, friendId]) // 防止重复添加
+  @@index([userId])
+  @@index([friendId])
+  @@map("friends")
+}
+
+// 邮箱验证令牌
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
